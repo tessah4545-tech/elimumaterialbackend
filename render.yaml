@@ -38,5 +38,10 @@ services:
         sync: false          # your KCB Till number
       - key: KCB_STK_ENDPOINT
         value: https://api.buni.kcbgroup.com/mm/api/request/1.0.0/stkpush
+      # ---- Paystack M-PESA (second gateway — switch between KCB and Paystack in Admin → Wallet) ----
+      - key: PAYSTACK_SECRET_KEY
+        sync: false          # Paystack Dashboard → Settings → API Keys & Webhooks (sk_live_...)
+      - key: DEFAULT_PAYMENT_GATEWAY
+        value: kcb           # used only until an admin picks a gateway in the admin panel
       - key: COURSE_UNLOCK_PRICE
         value: "3"

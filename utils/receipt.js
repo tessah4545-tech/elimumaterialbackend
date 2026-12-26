@@ -90,7 +90,7 @@ function buildReceipt(res, payment, user) {
       ['ELIMU Reference', payment.reference],
       ['Invoice Number', payment.invoiceNumber || '-'],
       ['Payment Date', fmtDate(payment.completedAt || payment.updatedAt)],
-      ['Payment Method', 'M-PESA (KCB STK Push)'],
+      ['Payment Method', payment.gateway === 'paystack' ? 'M-PESA (Paystack)' : 'M-PESA (KCB STK Push)'],
       ['Institution', payment.universityName || '-'],
       ['Faculty', payment.facultyName || '-'],
       ['Course Unlocked', payment.courseName || payment.courseId || '-'],
@@ -118,7 +118,7 @@ function buildReceipt(res, payment, user) {
     // ---- Footer band ----
     doc.rect(0, 800, W, 42).fill(BRAND);
     doc.fillColor('#ffffff').font('Helvetica').fontSize(8.5)
-       .text('ELIMUmaterial · support@elimumaterial.co.ke · Payments processed securely via KCB Bank (Buni) · © 2026 ELIMUmaterial',
+       .text('ELIMUmaterial · support@elimumaterial.co.ke · Payments processed securely via ' + (payment.gateway === 'paystack' ? 'Paystack' : 'KCB Bank (Buni)') + ' · © 2026 ELIMUmaterial',
          0, 816, { width: W, align: 'center' });
 
     doc.end();

@@ -64,7 +64,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.json({ limit: '20mb' }));
+app.use(express.json({ limit: '20mb', verify: (req, res, buf) => { req.rawBody = buf; } })); // rawBody: needed to verify the Paystack webhook signature
 app.use(express.urlencoded({ extended: true, limit: '20mb' }));
 
 // Ensure upload dirs exist
@@ -125,6 +125,7 @@ app.get('/api/health', async (req, res) => {
 
 app.use('/api/auth', authLimiter, require('./routes/auth'));
 app.use('/api/catalog', require('./routes/catalog'));
+app.use('/api/school', require('./routes/school'));        // NEW: JSS (Gr 7-9) & CSS (Gr 10-12) revision notes + practice papers (additive)
 app.use('/api/materials', require('./routes/materials'));
 app.use('/api/groups', require('./routes/groups'));
 app.use('/api/admin', require('./routes/admin'));

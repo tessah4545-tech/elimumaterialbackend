@@ -22,7 +22,7 @@ const crypto = require('crypto');
 
 const COLLECTIONS = [
   'users', 'materials', 'groups', 'resets',
-  'downloads', 'favorites', 'announcements', 'payments'
+  'downloads', 'favorites', 'announcements', 'payments', 'settings'
 ];
 
 // ---------------------------------------------------------------------------
